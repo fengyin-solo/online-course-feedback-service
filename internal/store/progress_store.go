@@ -1,10 +1,6 @@
 package store
 
-import (
-	"fmt"
-
-	"onlineedu/internal/model"
-)
+import "onlineedu/internal/model"
 
 func (s *MemoryStore) CreateProgress(p *model.Progress) error {
 	s.mu.Lock()
@@ -23,7 +19,7 @@ func (s *MemoryStore) GetProgress(id string) (*model.Progress, error) {
 	defer s.mu.RUnlock()
 	p, ok := s.progresses[id]
 	if !ok {
-		return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
+		return nil, ErrNotFound
 	}
 	return p, nil
 }
@@ -66,7 +62,7 @@ func (s *MemoryStore) GetProgressByEnrollmentChapter(enrollmentID, chapterID str
 			return v, nil
 		}
 	}
-	return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
+	return nil, ErrNotFound
 }
 
 func (s *MemoryStore) ListProgressByEnrollment(enrollmentID string) []*model.Progress {
