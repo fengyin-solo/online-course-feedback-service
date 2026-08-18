@@ -1,8 +1,6 @@
 package store
 
 import (
-	"fmt"
-
 	"onlineedu/internal/model"
 )
 
@@ -23,7 +21,7 @@ func (s *MemoryStore) GetReview(id string) (*model.Review, error) {
 	defer s.mu.RUnlock()
 	r, ok := s.reviews[id]
 	if !ok {
-		return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
+		return nil, ErrNotFound
 	}
 	return r, nil
 }
@@ -83,5 +81,5 @@ func (s *MemoryStore) GetReviewByStudentCourse(studentID, courseID string) (*mod
 			return v, nil
 		}
 	}
-	return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
+	return nil, ErrNotFound
 }

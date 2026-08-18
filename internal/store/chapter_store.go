@@ -1,8 +1,6 @@
 package store
 
 import (
-	"fmt"
-
 	"onlineedu/internal/model"
 )
 
@@ -18,7 +16,7 @@ func (s *MemoryStore) GetChapter(id string) (*model.Chapter, error) {
 	defer s.mu.RUnlock()
 	c, ok := s.chapters[id]
 	if !ok {
-		return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
+		return nil, ErrNotFound
 	}
 	return c, nil
 }

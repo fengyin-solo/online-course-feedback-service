@@ -1,8 +1,6 @@
 package store
 
 import (
-	"fmt"
-
 	"onlineedu/internal/model"
 )
 
@@ -18,7 +16,7 @@ func (s *MemoryStore) GetInstructor(id string) (*model.Instructor, error) {
 	defer s.mu.RUnlock()
 	i, ok := s.instructors[id]
 	if !ok {
-		return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
+		return nil, ErrNotFound
 	}
 	return i, nil
 }
