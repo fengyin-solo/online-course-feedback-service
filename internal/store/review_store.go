@@ -1,6 +1,10 @@
 package store
 
-import "onlineedu/internal/model"
+import (
+	"fmt"
+
+	"onlineedu/internal/model"
+)
 
 func (s *MemoryStore) CreateReview(r *model.Review) error {
 	s.mu.Lock()
@@ -19,7 +23,7 @@ func (s *MemoryStore) GetReview(id string) (*model.Review, error) {
 	defer s.mu.RUnlock()
 	r, ok := s.reviews[id]
 	if !ok {
-		return nil, ErrNotFound
+		return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
 	}
 	return r, nil
 }
@@ -79,5 +83,5 @@ func (s *MemoryStore) GetReviewByStudentCourse(studentID, courseID string) (*mod
 			return v, nil
 		}
 	}
-	return nil, ErrNotFound
+	return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
 }

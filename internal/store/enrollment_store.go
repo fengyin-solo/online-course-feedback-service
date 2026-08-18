@@ -1,6 +1,10 @@
 package store
 
-import "onlineedu/internal/model"
+import (
+	"fmt"
+
+	"onlineedu/internal/model"
+)
 
 func (s *MemoryStore) CreateEnrollment(e *model.Enrollment) error {
 	s.mu.Lock()
@@ -19,7 +23,7 @@ func (s *MemoryStore) GetEnrollment(id string) (*model.Enrollment, error) {
 	defer s.mu.RUnlock()
 	e, ok := s.enrollments[id]
 	if !ok {
-		return nil, ErrNotFound
+		return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
 	}
 	return e, nil
 }
@@ -62,7 +66,7 @@ func (s *MemoryStore) GetEnrollmentByStudentCourse(studentID, courseID string) (
 			return v, nil
 		}
 	}
-	return nil, ErrNotFound
+	return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
 }
 
 func (s *MemoryStore) ListEnrollmentsByCourse(courseID string) []*model.Enrollment {

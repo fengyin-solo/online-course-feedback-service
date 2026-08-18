@@ -1,6 +1,10 @@
 package store
 
-import "onlineedu/internal/model"
+import (
+	"fmt"
+
+	"onlineedu/internal/model"
+)
 
 func (s *MemoryStore) CreateStudent(st *model.Student) error {
 	s.mu.Lock()
@@ -19,7 +23,7 @@ func (s *MemoryStore) GetStudent(id string) (*model.Student, error) {
 	defer s.mu.RUnlock()
 	st, ok := s.students[id]
 	if !ok {
-		return nil, ErrNotFound
+		return nil, fmt.Errorf("lookup failed: %w", ErrNotFound)
 	}
 	return st, nil
 }
